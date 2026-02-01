@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eseri Naturals - Premium natural cosmetics from Kabale, Uganda. Empowering communities through sustainable beauty.">
+    <title>Eseri Naturals | Natural Cosmetics from Kabale, Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="eseri.css">
+    <link rel="icon" type="image/x-icon" href="assets/logo.jpg">
+    <style>
+        /* Additional styles for slideshow background and new logo */
+        :root {
+            --primary-green: #2a6b2a;
+            --secondary-gold: #d4af37;
+            --light-beige: #f5f1e8;
+            --dark-brown: #3e2723;
+            --accent-orange: #e67e22;
+        }
+
+        /* Creative logo styles */
+        .creative-logo {
+            position: relative;
+            margin: 20px auto;
+            text-align: center;
+            max-width: 400px;
+            padding: 15px;
+        }
+        
+        .creative-logo-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .creative-logo-icon {
+            background: linear-gradient(135deg, var(--primary-green), #4a9e4a);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--secondary-gold);
+        }
+        
+        .creative-logo-text {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+        }
+        
+        .creative-logo-text h1 {
+            font-size: 2.8rem;
+            color: var(--dark-brown);
+            margin: 0;
+            line-height: 1.1;
+        }
+        
+        .creative-logo-text .tagline {
+            font-size: 1.1rem;
+            color: var(--primary-green);
+            font-weight: 500;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+        
+        /* Hero section with slideshow background */
+        .hero {
+            position: relative;
+            padding: 120px 0;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Slideshow background container */
+        .slideshow-bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        /* Dark overlay for better text readability */
+        .slideshow-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+        
+        /* Slideshow items - each fills the entire section */
+        .slideshow-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        /* Active slideshow item */
+        .slideshow-item.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        
+        /* Slideshow navigation arrows */
+        .slideshow-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .slideshow-nav:hover {
+            background-color: var(--secondary-gold);
+            color: var(--dark-brown);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .slideshow-nav.prev {
+            left: 30px;
+        }
+        
+        .slideshow-nav.next {
+            right: 30px;
+        }
+        
+        /* Slideshow dots for navigation */
+        .slideshow-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 10;
+        }
+        
+        .slideshow-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slideshow-dot.active {
+            background-color: var(--secondary-gold);
+            transform: scale(1.3);
+        }
+        
+        .slideshow-dot:hover {
+            background-color: white;
+        }
+        
+        /* Hero content */
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            color: rgba(255, 255, 255, 0.95);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hero .btn {
+            background-color: var(--secondary-gold);
+            color: var(--dark-brown);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .hero .btn:hover {
+            background-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary-gold);
+            color: white;
+        }
+        
+        .hero .btn-outline:hover {
+            background-color: var(--secondary-gold);
+            color: var(--dark-brown);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0;
+                min-height: 70vh;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .slideshow-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .slideshow-nav.prev {
+                left: 15px;
+            }
+            
+            .slideshow-nav.next {
+                right: 15px;
+            }
+            
+            .creative-logo-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        /* Placeholder styles for missing images */
+        .placeholder-bg {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        /* Product grid fixes */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-gold);
+            color: var(--dark-brown);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Fix for missing eseri.css */
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #1e521e;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark-brown);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .bg-light {
+            background-color: #f9f9f9;
+            padding: 80px 0;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Footer fixes */
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary-gold);
+            transform: translateY(-3px);
+        }
+    </style>
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <!-- You can add your logo image here -->
+                <div class="logo-text">Eseri Naturals<br><span>Natural Beauty from Uganda</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Creative Logo Section -->
+    <div class="creative-logo">
+        <div class="creative-logo-inner">
+            <div class="creative-logo-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="creative-logo-text">
+                <h1>Eseri Naturals</h1>
+                <div class="tagline">NOURISHED BY NATURE | LUXURY | TOXIN FREE</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Slideshow Background -->
+    <section class="hero">
+        <div class="slideshow-bg-container">
+            <!-- Slideshow navigation arrows -->
+            <button class="slideshow-nav prev" id="prevBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <button class="slideshow-nav next" id="nextBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <!-- Slideshow dots -->
+            <div class="slideshow-dots" id="slideshowDots">
+                <!-- Dots will be generated by JavaScript -->
+            </div>
+            
+            <!-- Slide 1: Products.jpg - Replace with your image -->
+            <div class="slideshow-item active" id="slide1" style="background-image: url('assets/Products.jpg');"></div>
+            
+            <!-- Slide 2: Products.jpg (duplicate) - Replace with your image -->
+            <div class="slideshow-item" id="slide2" style="background-image: url('assets/Products.jpg');"></div>
+            
+            <!-- Slide 3: Team2.jpg - Replace with your image -->
+            <div class="slideshow-item" id="slide3" style="background-image: url('assets/Team2.jpg');"></div>
+            
+            <!-- Slide 4: Additional product image - Replace with your image -->
+            <div class="slideshow-item" id="slide4" style="background-image: url('assets/africanshearbutter.jpg');"></div>
+            
+            <!-- Slide 5: Additional product image - Replace with your image -->
+            <div class="slideshow-item" id="slide5" style="background-image: url('assets/Lipbalm (2).jpg');"></div>
+            
+            <!-- Slide 6: Placeholder - Add more images as needed -->
+            <div class="slideshow-item placeholder-bg" id="slide6">
+                Eseri Naturals
+            </div>
+            
+            <!-- Overlay for better text readability -->
+            <div class="slideshow-overlay"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <h1>Pure Beauty, Empowered Communities</h1>
+            <p>Discover premium natural cosmetics crafted in Kabale, Uganda. Each product tells a story of sustainable sourcing, traditional wisdom, and community empowerment.</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn">
+                    <i class="fas fa-leaf"></i> Shop Our Collection
+                </a>
+                <a href="about.html" class="btn btn-outline">
+                    <i class="fas fa-hands-helping"></i> Our Impact Story
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact-stats" class="impact-stats-section">
+        <div class="container">
+            <h2>Our Impact in Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="stat-number" id="stat-farmers">0</div>
+                    <div class="stat-label">Local Farmers Supported</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="stat-communities">0</div>
+                    <div class="stat-label">Communities Reached</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="stat-number" id="stat-products">0</div>
+                    <div class="stat-label">Natural Products Created</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="stat-number" id="stat-customers">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="stat-number" id="stat-women">0</div>
+                    <div class="stat-label">Women Empowered</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-number" id="stat-training">0</div>
+                    <div class="stat-label">Training Sessions Conducted</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured-products">
+        <div class="container">
+            <h2 class="section-title">Our Signature Collection</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="assets/africanshearbutter.jpg" alt="Shea Butter Cream">
+                        <span class="product-badge">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Skin Care</span>
+                        <h3>Pure Shea Butter Cream</h3>
+                        <p>Ultra-rich moisturizer with organic shea butter from Northern Uganda. Perfect for dry skin and healing.</p>
+                        <div class="product-price">UGX 25,000</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(48 reviews)</span>
+                        </div>
+                        <button class="btn btn-small btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Contact To Order
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Baby Butter -->
+                <div class="product-card" data-category="babycare">
+                    <div class="product-img">
+                        <img src="assets/babybutter.jpg" alt="Baby Butter">
+                        <span class="product-badge">Gentle</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Baby Care</span>
+                        <h3>Baby Butter</h3>
+                        <p>Soft, soothing blend of pure shea, coconut, and cocoa butters designed to nourish delicate baby skin.</p>
+                        <div class="product-price">35,000</div>
+                        <div class="product-details">
+                            <p><strong>Sizes:</strong> Small (UGX 20,000), Large (UGX 35,000)</p>
+                            <p><strong>Variants:</strong> Original, Cocoa Butter</p>
+                        </div>
+                        <button class="btn btn-small btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Contact To Order
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="assets/Lipbalm (2).jpg" alt="Lip Balm">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Lip Care</span>
+                        <h3>Honey & Beeswax Lip Balm</h3>
+                        <p>Soothing lip balm made with local honey and natural beeswax from Kabale.</p>
+                        <div class="product-price">UGX 12,000</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(63 reviews)</span>
+                        </div>
+                        <button class="btn btn-small btn-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Contact To Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="products.html" class="btn">
+                    <i class="fas fa-arrow-right"></i> View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="community-impact" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Community Empowerment</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto 50px; font-size: 1.1rem;">
+                Every purchase supports sustainable livelihoods in rural Uganda. We work directly with farming communities to create positive impact.
+            </p>
+            <div class="community-grid">
+                <div class="community-card">
+                    <div class="community-img">
+                        <!-- Replace with your community image -->
+                        <div class="placeholder-bg" style="height: 200px;">Women's Cooperative</div>
+                    </div>
+                    <div class="community-info">
+                        <h3>Women's Cooperatives</h3>
+                        <p>Supporting 1 women-led cooperative with fair wages and capacity building.</p>
+                    </div>
+                </div>
+                
+                <div class="community-card">
+                    <div class="community-img">
+                        <!-- Replace with your community image -->
+                        <div class="placeholder-bg" style="height: 200px;">Farming Training</div>
+                    </div>
+                    <div class="community-info">
+                        <h3>Sustainable Farming</h3>
+                        <p>Training farmers in organic and sustainable harvesting techniques.</p>
+                    </div>
+                </div>
+                
+                <div class="community-card">
+                    <div class="community-img">
+                        <!-- Replace with your community image -->
+                        <div class="placeholder-bg" style="height: 200px;">Skill Development</div>
+                    </div>
+                    <div class="community-info">
+                        <h3>Skill Development</h3>
+                        <p>Providing workshops on product formulation and entrepreneurship.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Community Says</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Working with Eseri Naturals has transformed our community. The fair prices they pay for our shea nuts have allowed me to send all three of my children to school."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <!-- Replace with testimonial image -->
+                            <div class="placeholder-bg" style="width: 60px; height: 60px; border-radius: 50%;">JK</div>
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Jennifer Kahirimbanyi</div>
+                            <div class="author-location">Shea Butter Farmer, Western Uganda</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container">
+            <h2>Join Our Beauty Revolution</h2>
+            <p>Subscribe to our newsletter for exclusive offers, beauty tips, and stories from our community.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">
+                        <!-- Add your logo here -->
+                        <div class="logo-text">Eseri Naturals<br><span>Natural Beauty from Uganda</span></div>
+                    </a>
+                    <p>Pure, natural cosmetics and preening products from the heart of Kabale, Uganda. Empowering communities through sustainable beauty.</p>
+                    <div class="social-icons">
+                        <a href="@eserinaturals"><i class="fab fa-facebook-f"></i></a>
+                        <a href="@eserinaturals"><i class="fab fa-instagram"></i></a>
+                        <a href="@eserinaturals"><i class="fab fa-twitter"></i></a>
+                        <a href="@eserinaturals"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact & Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kabale Town<br>Kabale, Uganda</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+256 76023577<br>+256 750937849</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@eserinaturals.com</span>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h3>Stay Connected</h3>
+                    <p>Get updates on new products, community stories, and exclusive offers.</p>
+                    <form class="newsletter-form" id="footerNewsletterForm">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Eseri Naturals. All rights reserved. | Kabale, Uganda | Empowering Communities Through Beauty</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Slideshow functionality
+            const slides = document.querySelectorAll('.slideshow-item');
+            const dotsContainer = document.getElementById('slideshowDots');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            let currentSlide = 0;
+            let slideInterval;
+            const slideDuration = 3000; // 3 seconds per slide
+            
+            // Create dots for each slide
+            slides.forEach((slide, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'slideshow-dot';
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+            
+            const dots = document.querySelectorAll('.slideshow-dot');
+            
+            // Function to go to a specific slide
+            function goToSlide(n) {
+                // Remove active class from current slide and dot
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide].classList.remove('active');
+                
+                // Update current slide index
+                currentSlide = (n + slides.length) % slides.length;
+                
+                // Add active class to new slide and dot
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+                
+                // Reset the timer
+                resetSlideTimer();
+            }
+            
+            // Function to go to next slide
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+            
+            // Function to go to previous slide
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+            
+            // Function to start the slideshow timer
+            function startSlideTimer() {
+                slideInterval = setInterval(nextSlide, slideDuration);
+            }
+            
+            // Function to reset the slideshow timer
+            function resetSlideTimer() {
+                clearInterval(slideInterval);
+                startSlideTimer();
+            }
+            
+            // Event listeners for navigation buttons
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+            });
+            
+            // Start the slideshow
+            startSlideTimer();
+            
+            // Pause slideshow on hover over navigation elements
+            const slideshowContainer = document.querySelector('.slideshow-bg-container');
+            const navElements = [prevBtn, nextBtn, dotsContainer];
+            
+            navElements.forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    clearInterval(slideInterval);
+                });
+                
+                element.addEventListener('mouseleave', () => {
+                    startSlideTimer();
+                });
+            });
+            
+            // Animate statistics counters
+            function animateCounter(id, target, duration = 2000) {
+                const element = document.getElementById(id);
+                if (!element) return;
+                
+                let start = 0;
+                const increment = target / (duration / 16); // 60fps
+                
+                const timer = setInterval(() => {
+                    start += increment;
+                    if (start >= target) {
+                        element.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(start);
+                    }
+                }, 16);
+            }
+            
+            // Start counters when stats section is in view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter('stat-farmers', 120);
+                        animateCounter('stat-communities', 15);
+                        animateCounter('stat-products', 28);
+                        animateCounter('stat-customers', 850);
+                        animateCounter('stat-women', 65);
+                        animateCounter('stat-training', 42);
+                        
+                        // Stop observing after animation starts
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            const statsSection = document.getElementById('impact-stats');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+            
+            // Newsletter form submission
+            const newsletterForms = document.querySelectorAll('.newsletter-form');
+            newsletterForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    
+                    // Show success message
+                    alert(`Thank you for subscribing with ${email}! You'll receive our beauty tips and updates soon.`);
+                    this.reset();
+                });
+            });
+            
+            // Add to cart buttons
+            const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Please contact us to place your order. We\'ll respond promptly!');
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navMenu.classList.toggle('show');
+                });
+            }
+        });
+    </script>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyARIXy5c5Xw2Ie9K-MLERJ-4Jm9XckNKrk",
+    authDomain: "eserinaturals.firebaseapp.com",
+    projectId: "eserinaturals",
+    storageBucket: "eserinaturals.firebasestorage.app",
+    messagingSenderId: "227073724992",
+    appId: "1:227073724992:web:fd67ac540101f04d8f05a5",
+    measurementId: "G-099PE57YSK"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>

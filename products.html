@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse Eseri Naturals products - Hand Cream, Body Butter, Body Oil, Lip Balm, and Baby Butter. 100% natural cosmetics from Uganda.">
+    <title>Products | Eseri Naturals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="eseri.css">
+    <link rel="icon" type="image/x-icon" href="assets/logo.jpg">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+     <script src="eseri.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.jpg" alt="Eseri Naturals Logo" class="logo-img">
+                <div class="logo-text">Eseri<span>Naturals</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                   <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Eseri Products</a></li>
+                    <li><a href="about.html" class="active">About Eseri</a></li>
+                    <li><a href="contact.html">Contact Eseri</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Premium natural cosmetics crafted with love in Kabale, Uganda.</p>
+        </div>
+    </section>
+
+    <section id="all-products">
+        <div class="container">
+            <div class="products-grid">
+                <!-- Hand Cream -->
+                <div class="product-card" data-category="skincare">
+                    <div class="product-img">
+                        <img src="assets/handcream.jpg" alt="Hand Cream">
+                        <span class="product-badge">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Hand Care</span>
+                        <h3>Hand Cream</h3>
+                        <p>Ultra-nourishing hand cream crafted with Ugandan shea butter and essential oils to soften and restore dry hands.</p>
+                        <div class="product-price">10,000</div>
+                        <div class="product-details">
+                            <p><strong>Sizes:</strong> 30ml</p>
+                            <p><strong>Variants:</strong> Pure Bloom, Cocoa Butter</p>
+                        </div>
+                         <a href="contact.html" class="btn">Contact To Order  </a>
+                    </div>
+                </div>
+
+                
+                <!-- Body Oil -->
+                <div class="product-card" data-category="bodycare">
+                    <div class="product-img">
+                        <img src="assets/citrusandcream.jpg" alt="Body Oil">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Body Care</span>
+                        <h3>Citrus & Cream Body Oil</h3>
+                        <p>Silky, fast-absorbing blend of coconut oil, Ugandan shea butter, and essential oils. Leaves a natural, radiant glow.</p>
+                        <div class="product-price">40,000</div>
+                        <div class="product-details">
+                            <p><strong>Size:</strong> 250ml</p>
+                            <p><strong>Scent:</strong> Refreshing citrus with warm creamy notes</p>
+                        </div>
+                         <a href="contact.html" class="btn">Contact To Order  </a>
+                    </div>
+                </div>
+                
+                <!-- Lip Balm -->
+                <div class="product-card" data-category="lipcare">
+                    <div class="product-img">
+                        <img src="assets/Lipbalm (2).jpg" alt="lipbalm">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Lip Care</span>
+                        <h3>Lip Balm</h3>
+                        <p>Nourishing lip balm blending shea butter, coconut oil and beeswax with natural flavors.</p>
+                        <div class="product-price">5,000</div>
+                        <div class="product-details">
+                            <p><strong>Variants:</strong> Vanilla, Strawberry, Coffee, Original</p>
+                            <p><strong>Features:</strong> Smooth, creamy formula glides on effortlessly</p>
+                        </div>
+                         <a href="contact.html" class="btn">Contact To Order  </a>
+                    </div>
+                </div>
+                
+                <!-- Baby Butter -->
+                <div class="product-card" data-category="babycare">
+                    <div class="product-img">
+                        <img src="assets/babybutter.jpg" alt="Baby Butter">
+                        <span class="product-badge">Gentle</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Baby Care</span>
+                        <h3>Baby Butter</h3>
+                        <p>Soft, soothing blend of pure shea, coconut, and cocoa butters designed to nourish delicate baby skin.</p>
+                        <div class="product-price">35,000</div>
+                        <div class="product-details">
+                            <p><strong>Sizes:</strong> Small (UGX 20,000), Large (UGX 35,000)</p>
+                            <p><strong>Variants:</strong> Original, Cocoa Butter</p>
+                        </div>
+                         <a href="contact.html" class="btn">Contact To Order  </a>
+                    </div>
+                </div>
+                
+                <!-- Pure Shea Butter -->
+                <div class="product-card" data-category="skincare">
+                    <div class="product-img">
+                        <img src="assets/africanshearbutter.jpg" alt="Pure Shea Butter">
+                        <span class="product-badge">Pure</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Skin Care</span>
+                        <h3>Cold Pressed Shea Butter</h3>
+                        <p>100% pure African shea butter, cold-pressed to preserve nutrients. Perfect for all skin types.</p>
+                        <div class="product-price"> Small (UGX 20,000), Large (UGX 35,000)</div>
+                        <div class="product-details">
+                            <p><strong>Size:</strong> 250ml</p>
+                            <p><strong>Benefits:</strong> Anti-inflammatory, anti-microbial, packed with vitamins A & E</p>
+                        </div>
+                        <a href="contact.html" class="btn">Contact To Order  </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Need Help Choosing?</h2>
+            <p>Contact us for personalized recommendations based on your skin type and needs.</p>
+            <a href="contact.html" class="btn">Contact Us</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <img src="assets/logo.jpg" alt="Eseri Naturals Logo" class="logo-img">
+                        <div class="logo-text">Eseri<span>Naturals</span></div>
+                    </div>
+                    <p>100% natural cosmetics and preening products from Kabale, Uganda.</p>
+                    <div class="social-icons">
+                        <a href="@eserinaturals"><i class="fab fa-facebook-f"></i></a>
+                        <a href="@eserinaturals"><i class="fab fa-instagram"></i></a>
+                        <a href="@eserinaturals"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kabale Town, Kabale, Uganda</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+256 760232577</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@eserinaturals.com</span>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for updates on new products and special offers.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Eseri Naturals. All rights reserved. | Kabale, Uganda</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="eseri.js"></script>
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Eseri Naturals in Kabale, Uganda. Get in touch for product inquiries, wholesale orders, or general questions.">
+    <title>Contact Us | Eseri Naturals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="eseri.css">
+    <link rel="icon" type="image/x-icon" href="assets/logo.jpg">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+     <script src="eseri.js"></script>
+    <style>
+        /* Additional styles for contact page */
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(42, 110, 63, 0.9), rgba(212, 165, 116, 0.9));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .contact-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .contact-section {
+            padding: 100px 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(42, 110, 63, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+        
+        .contact-info h2 {
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin: 40px 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .contact-detail h4 {
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        
+        .contact-detail p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .contact-form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(42, 110, 63, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+        
+        .contact-form-container h2 {
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(42, 110, 63, 0.1);
+        }
+        
+        .form-error {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .form-status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .form-status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .form-status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .form-status.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(42, 110, 63, 0.3);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .fa-spinner {
+            animation: fa-spin 1s infinite linear;
+        }
+        
+        @keyframes fa-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .map-section {
+            padding: 60px 0;
+            background: var(--light-bg);
+        }
+        
+        .map-container {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(42, 110, 63, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+        
+        .map-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent-light));
+        }
+        
+        .map-marker {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .faq-section {
+            padding: 100px 0;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(42, 110, 63, 0.08);
+            border: 1px solid rgba(212, 165, 116, 0.1);
+        }
+        
+        .faq-question {
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: var(--light-bg);
+        }
+        
+        .faq-question h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 30px 30px;
+            max-height: 300px;
+        }
+        
+        .whatsapp-cta {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+        
+        .whatsapp-cta h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .btn-whatsapp {
+            background: white;
+            color: #25D366;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.jpg" alt="Eseri Naturals Logo" class="logo-img">
+                <div class="logo-text">Eseri<span>Naturals</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Eseri Products</a></li>
+                    <li><a href="about.html" class="active">About Eseri</a></li>
+                    <li><a href="contact.html">Contact Eseri</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Get In Touch</h1>
+            <p>We'd love to hear from you! Whether you have questions about our products, want to discuss wholesale opportunities, or just want to say hello.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h2>Contact Information</h2>
+                    <p style="color: var(--text-light); margin-bottom: 30px; line-height: 1.8;">
+                        Reach out to us through any of the channels below. We typically respond within 24 hours.
+                    </p>
+                    
+                    <div class="contact-details">
+                        <!-- Address -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>Our Location</h4>
+                                <p>
+                                     Kabale Town<br>
+                                    Kabale, Uganda
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>Phone Numbers</h4>
+                                <p>
+                                    +256 76023577<br>
+                                    +256 750937849
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>Email Address</h4>
+                                <p>
+                                    info@eserinaturals.com<br>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Hours -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <h4>Business Hours</h4>
+                                <p>
+                                    Monday - Friday: 8:00 AM - 6:00 PM<br>
+                                    Saturday: 9:00 AM - 4:00 PM<br>
+                                    Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div style="margin-top: 40px;">
+                        <h4 style="margin-bottom: 20px;">Connect With Us</h4>
+                        <div class="social-icons" style="justify-content: flex-start;">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2>Send Us a Message</h2>
+                    <p style="color: var(--text-light); margin-bottom: 30px; line-height: 1.8;">
+                        Fill out the form below and we'll get back to you as soon as possible.
+                    </p>
+                    
+                    <!-- Form Status Messages -->
+                    <div class="form-status" id="form-status"></div>
+                    
+                    <form id="contactForm" novalidate>
+                        <!-- Name -->
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Your full name">
+                            <div class="form-error" id="name-error"></div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            <div class="form-error" id="email-error"></div>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+256 XXX XXX XXX">
+                            <div class="form-error" id="phone-error"></div>
+                        </div>
+                        
+                        <!-- Subject -->
+                        <div class="form-group">
+                            <label for="subject">Inquiry Type *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a topic</option>
+                                <option value="Product Inquiry">Product Inquiry</option>
+                                <option value="Wholesale Order">Wholesale Order</option>
+                                <option value="Order Status">Order Status</option>
+                                <option value="Partnership">Partnership</option>
+                                <option value="General Question">General Question</option>
+                                <option value="Feedback">Feedback</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="form-error" id="subject-error"></div>
+                        </div>
+                        
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="6" required placeholder="Please provide details about your inquiry..."></textarea>
+                            <div class="form-error" id="message-error"></div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit" id="submit-btn">
+                            <span id="submit-text">Send Message</span>
+                            <span id="submit-spinner" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Sending...
+                            </span>
+                        </button>
+                    </form>
+                    
+                    <!-- WhatsApp CTA -->
+                    <div class="whatsapp-cta">
+                        <h3>Need Immediate Assistance?</h3>
+                        <p>Chat with us directly on WhatsApp for quick responses</p>
+                        <a href="https://wa.me/256777123456?text=Hello%20Eseri%20Naturals!%20I%20have%20a%20question%20about..." 
+                           class="btn-whatsapp" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Find Us in Kabale</h2>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="map-marker">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Eseri Naturals Headquarters</h3>
+                    <p style="color: var(--text-dark); margin-bottom: 10px; font-size: 1.1rem;">
+                      Kabale Town, Uganda
+                    </p>
+                    <p style="color: var(--text-light); max-width: 600px;">
+                        Located in central Kabale town Look for our green storefront with natural wooden accents.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section bg-light">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you offer wholesale pricing?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer wholesale pricing for retailers, spas, salons, and businesses. Contact us with your business details and requirements for customized pricing.</p>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does it take to get a response?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We typically respond to all inquiries within 24 hours during business days. For urgent matters, please contact us via WhatsApp for immediate assistance.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Are your products tested on animals?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely not! Eseri Naturals is 100% cruelty-free. We never test our products on animals, and all our ingredients are ethically sourced.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I visit your production facility?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer guided tours of our production facility in Kabale by appointment. Contact us to schedule a visit and see how our natural products are made.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <img src="assets/logo.jpg" alt="Eseri Naturals Logo" class="logo-img">
+                        <div class="logo-text">Eseri<span>Naturals</span></div>
+                    </div>
+                    <p>100% natural cosmetics from Kabale, Uganda. Nourished by nature.</p>
+                    <div class="social-icons">
+                        <a href="@eserinaturals" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="@eserinaturals" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="@eserinaturals" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kabale Town, Kabale, Uganda</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+256 760232577</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@eserinaturals.com</span>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe for new products, tips, and special offers.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email address" required id="newsletter-email">
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Eseri Naturals. All rights reserved. | Kabale, Uganda</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EmailJS and Contact Form JavaScript -->
+    <script>
+        // EmailJS Configuration
+        const EMAILJS_PUBLIC_KEY = 'nggQ67tn2icI1rRoI'; // Replace with your EmailJS Public Key
+        const EMAILJS_SERVICE_ID = 'service_rmq1pbq'; // Replace with your EmailJS Service ID
+        const EMAILJS_CONTACT_TEMPLATE_ID = 'template_22caoji'; // Replace with your Contact Form Template ID
+        const EMAILJS_NEWSLETTER_TEMPLATE_ID = 'template_0805k3c'; // Replace with your Newsletter Template ID
+
+        // Initialize EmailJS
+        (function() {
+            if (typeof emailjs !== 'undefined') {
+                emailjs.init(EMAILJS_PUBLIC_KEY);
+                console.log('EmailJS initialized successfully');
+            }
+        })();
+
+        // DOM Elements
+        const contactForm = document.getElementById('contactForm');
+        const newsletterForm = document.getElementById('newsletterForm');
+        const formStatus = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitSpinner = document.getElementById('submit-spinner');
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        if (mobileMenuBtn && navMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('fa-bars');
+                    icon.classList.toggle('fa-times');
+                }
+            });
+        }
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // Validation Functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        function showError(fieldId, message) {
+            const errorElement = document.getElementById(`${fieldId}-error`);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+                document.getElementById(fieldId).style.borderColor = '#e74c3c';
+            }
+        }
+
+        function clearError(fieldId) {
+            const errorElement = document.getElementById(`${fieldId}-error`);
+            if (errorElement) {
+                errorElement.textContent = '';
+                errorElement.style.display = 'none';
+                document.getElementById(fieldId).style.borderColor = '#e0e0e0';
+            }
+        }
+
+        function showFormStatus(message, type = 'success') {
+            if (formStatus) {
+                formStatus.textContent = message;
+                formStatus.className = `form-status ${type}`;
+                formStatus.style.display = 'block';
+                
+                // Auto-hide success messages after 5 seconds
+                if (type === 'success') {
+                    setTimeout(() => {
+                        formStatus.style.display = 'none';
+                    }, 5000);
+                }
+            }
+        }
+
+        // Contact Form Submission
+        if (contactForm) {
+            // Real-time validation
+            const inputs = contactForm.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    clearError(input.id);
+                });
+                
+                input.addEventListener('blur', () => {
+                    validateField(input.id);
+                });
+            });
+
+            // Form submission
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Validate all fields
+                let isValid = true;
+                
+                if (!validateField('name')) isValid = false;
+                if (!validateField('email')) isValid = false;
+                if (!validateField('subject')) isValid = false;
+                if (!validateField('message')) isValid = false;
+                
+                if (!isValid) {
+                    showFormStatus('Please correct the errors above', 'error');
+                    return;
+                }
+                
+                // Show loading state
+                submitBtn.disabled = true;
+                submitText.style.display = 'none';
+                submitSpinner.style.display = 'inline';
+                
+                // Prepare form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value || 'Not provided',
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    date: new Date().toLocaleString('en-US', { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }),
+                    source: 'Eseri Naturals Contact Form'
+                };
+                
+                try {
+                    // Send email via EmailJS
+                    const response = await emailjs.send(
+                        EMAILJS_SERVICE_ID,
+                        EMAILJS_CONTACT_TEMPLATE_ID,
+                        formData
+                    );
+                    
+                    console.log('Email sent successfully:', response);
+                    
+                    // Show success message
+                    showFormStatus('Thank you! Your message has been sent successfully. We\'ll respond within 24 hours.', 'success');
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Clear any remaining errors
+                    inputs.forEach(input => clearError(input.id));
+                    
+                } catch (error) {
+                    console.error('Email sending failed:', error);
+                    showFormStatus('Sorry, there was an error sending your message. Please try again or contact us directly.', 'error');
+                } finally {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    submitText.style.display = 'inline';
+                    submitSpinner.style.display = 'none';
+                }
+            });
+            
+            function validateField(fieldId) {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+                
+                switch(fieldId) {
+                    case 'name':
+                        if (!value) {
+                            showError('name', 'Please enter your name');
+                            return false;
+                        }
+                        if (value.length < 2) {
+                            showError('name', 'Name must be at least 2 characters');
+                            return false;
+                        }
+                        break;
+                        
+                    case 'email':
+                        if (!value) {
+                            showError('email', 'Please enter your email address');
+                            return false;
+                        }
+                        if (!validateEmail(value)) {
+                            showError('email', 'Please enter a valid email address');
+                            return false;
+                        }
+                        break;
+                        
+                    case 'subject':
+                        if (!value) {
+                            showError('subject', 'Please select an inquiry type');
+                            return false;
+                        }
+                        break;
+                        
+                    case 'message':
+                        if (!value) {
+                            showError('message', 'Please enter your message');
+                            return false;
+                        }
+                        if (value.length < 10) {
+                            showError('message', 'Message should be at least 10 characters');
+                            return false;
+                        }
+                        break;
+                }
+                
+                clearError(fieldId);
+                return true;
+            }
+        }
+
+        // Newsletter Form Submission
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const emailInput = document.getElementById('newsletter-email');
+                const email = emailInput.value.trim();
+                
+                if (!email) {
+                    showFormStatus('Please enter your email address', 'error');
+                    return;
+                }
+                
+                if (!validateEmail(email)) {
+                    showFormStatus('Please enter a valid email address', 'error');
+                    return;
+                }
+                
+                const submitBtn = newsletterForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                // Show loading state
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Subscribing...';
+                
+                try {
+                    const response = await emailjs.send(
+                        EMAILJS_SERVICE_ID,
+                        EMAILJS_NEWSLETTER_TEMPLATE_ID,
+                        {
+                            email: email,
+                            date: new Date().toLocaleDateString(),
+                            time: new Date().toLocaleTimeString(),
+                            source: 'Eseri Naturals Newsletter Signup'
+                        }
+                    );
+                    
+                    console.log('Newsletter subscription successful:', response);
+                    showFormStatus('Thank you for subscribing to our newsletter!', 'success');
+                    newsletterForm.reset();
+                    
+                } catch (error) {
+                    console.error('Newsletter subscription failed:', error);
+                    showFormStatus('Sorry, there was an error. Please try again.', 'error');
+                } finally {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        }
+
+        // Active Navigation Highlighting
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            
+            if (currentPage === linkPage || (currentPage === '' && linkPage === 'index.html')) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        // Show success message on page load if URL has parameter
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('success') && urlParams.get('success') === 'true') {
+                showFormStatus('Thank you for contacting us! We\'ll respond within 24 hours.', 'success');
+            }
+            
+            // Initialize EmailJS if not already initialized
+            if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'nggQ67tn2icI1rRoI') {
+                emailjs.init(EMAILJS_PUBLIC_KEY);
+            }
+        });
+        
+    </script>
+</body>
+</html>
